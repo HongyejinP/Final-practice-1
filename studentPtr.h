@@ -28,16 +28,16 @@ namespace hongyejin2649058
 //나중에 b가 메모리를 또 삭제하려고 하면 오류가 발생할 수 있음
 //따라서 각 객체가 독립적인 메모리를 갖도록 깊은 복사(Deep Copy)를 구현하는 것
         
-        studentPtr(const studentPtr& copy)
+        studentPtr(const studentPtr& copy) //복사
         {
             std::cout << "copy constructor \n";
-            sPtr = copy.sPtr ? new student{*copy.sPtr} : nullptr;
+            sPtr = copy.sPtr ? new student{*copy.sPtr} : nullptr; //복사구문
         }
 
-        studentPtr& operator=(const studentPtr& copy) //복사=연산자
+        studentPtr& operator=(const studentPtr& copy) //복사=연산자, studentPtr형
         {
             std::cout << "copy operator \n";
-            if (this != &copy)
+            if (this != &copy) //복사할 값과 같지 않다면 sPtr안에 있는 값 지우고 copy값 복사
             {
                 delete sPtr;
                 sPtr = copy.sPtr ? new student{*copy.sPtr} : nullptr;
@@ -50,7 +50,7 @@ namespace hongyejin2649058
         {
             std::cout << "move constructor \n";
             sPtr = move.sPtr;
-            move.sPtr = nullptr;
+            move.sPtr = nullptr; //이동이니까 실행한 후에는 move는 nullptr
         }
 
         studentPtr& operator=(studentPtr&& move) noexcept //이동=연산자
